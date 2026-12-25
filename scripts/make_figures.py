@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
-"""
-Script para regenerar figuras con las nuevas imágenes EuroSAT (I07, I08, I09).
-Las imágenes satelitales ahora son:
-  - I07.jpg: River (río)
-  - I08.jpg: Highway (carretera)
-  - I09.jpg: Industrial (puerto/industrial)
+"""Genera las figuras del estudio a partir de las nueve imágenes de images/.
+
+Uso:  python scripts/make_figures.py
 """
 
 import os
@@ -31,7 +28,7 @@ FIG_DIR = BASE_DIR / "figures"
 FIG_DIR.mkdir(exist_ok=True)
 
 print("=" * 70)
-print("REGENERANDO FIGURAS - Nuevas imágenes EuroSAT")
+print("FIGURAS: filtros espaciales y morfología")
 print("=" * 70)
 print(f"Directorio de imágenes: {IMG_DIR}")
 print(f"Directorio de figuras: {FIG_DIR}")
@@ -111,7 +108,7 @@ print(f"\nImágenes encontradas: {len(img_paths)}")
 for p in img_paths:
     print(f"  - {p.name}")
 
-# Información de las imágenes (actualizado con las nuevas clases)
+# Información de las imágenes
 IMG_INFO = {
     "I01": ("Médica", "Open-I", "Radiografía tórax"),
     "I02": ("Médica", "Open-I", "Radiografía tórax"),
@@ -276,7 +273,7 @@ print("\n" + "=" * 70)
 print("¡COMPLETADO!")
 print("=" * 70)
 
-print("\n📊 IMÁGENES SATELITALES ACTUALIZADAS (EuroSAT RGB):")
+print("\n📊 IMÁGENES SATELITALES (EuroSAT RGB):")
 print("-" * 70)
 print(f"{'ID':<6} {'Clase':<15} {'Descripción':<40}")
 print("-" * 70)
@@ -285,6 +282,6 @@ print(f"{'I08':<6} {'Highway':<15} {'Carretera/autopista':<40}")
 print(f"{'I09':<6} {'Industrial':<15} {'Zona industrial/puerto con barcos':<40}")
 
 print(f"\n📁 Figuras generadas en: {FIG_DIR}")
-print("\nArchivos creados/actualizados:")
+print("\nArchivos creados:")
 for f in sorted(FIG_DIR.glob("*.png")):
     print(f"  • {f.name}")

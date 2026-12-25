@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.claude/
+
+# Downloaded datasets
+data/
+data_raw/
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# Course material
+Temario*
+*.docx
+*.xlsx
